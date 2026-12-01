@@ -1,0 +1,20 @@
+# Workflow 
+name: Hello 
+
+# On tell when the workflow runs
+on:
+  workflow_dispatch: 
+
+# Jobs tell what the workflow should do, there can be one or more than one jobs, thats why we write jobs
+
+
+jobs:
+  #first job
+  say-hello:
+    # Creates an Ephemeral container with Ubuntu running
+    runs-on: ubuntu-latest
+    # That Ephemeral container will have steps to execute, hence name those steps and use run: rn has the commands
+    steps:
+      - name: say hello to everyone
+        run: echo "Hello Dosto"
+
