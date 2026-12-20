@@ -11,18 +11,21 @@ jobs:
         run: echo "Clonning the code"
   
   build:
+    needs: [code]
     runs-on: ubuntu-22.04
     steps:
       - name: build the code
         run: echo "Building the code"
 
   test:
+    needs: [build]
     runs-on: ubuntu-22.04
     steps:
       - name: test
         run: echo "Testing the code"
 
   deploy:
+    needs: [build, test]
     runs-on: ubuntu-22.04
     steps:
       - name: deploy
