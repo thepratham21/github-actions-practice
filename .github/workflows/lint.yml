@@ -1,0 +1,20 @@
+name: Lint
+
+on:
+  push:
+    paths: "*.py"
+
+jobs:
+  code-linting:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: checkout code
+        uses: actions/checkout@v7
+
+      - name: install linter
+        run: pip install ruff
+
+      - name: check the files for linting
+        run: ruff check .
+
+
