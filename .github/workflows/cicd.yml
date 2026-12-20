@@ -1,0 +1,30 @@
+name: CICD
+
+on: 
+  workflow_dispatch: 
+
+jobs:
+  code:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: clone the code
+        run: echo "Clonning the code"
+  
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: build the code
+        run: echo "Building the code"
+
+  test:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: test
+        run: echo "Testing the code"
+
+  deploy:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: deploy
+        run: echo "Deploying code"
+  
